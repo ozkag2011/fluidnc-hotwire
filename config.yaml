@@ -1,0 +1,77 @@
+name: 4 Eksen Sicak Tel
+board: ESP32 DevKit (gecici pin plani)
+
+# TASLAK: ESP32'ye henuz yuklenmedi. Suruculer gelince pinleri ve
+# steps_per_mm degerlerini kontrol et (BAGLANTI.md).
+
+stepping:
+  engine: RMT
+  idle_ms: 255          # 255 = motorlar surekli enerjili, tel gerginligiyle kaymaz
+  pulse_us: 4
+  dir_delay_us: 1
+  disable_delay_us: 0
+
+axes:
+  shared_stepper_disable_pin: gpio.13   # A4988/DRV8825/TMC EN ucu
+
+  # Sol kule: X = yatay, Y = dikey
+  x:
+    steps_per_mm: 400
+    max_rate_mm_per_min: 500
+    acceleration_mm_per_sec2: 50
+    max_travel_mm: 500
+    soft_limits: false
+    motor0:
+      hard_limits: false
+      standard_stepper:
+        step_pin: gpio.26
+        direction_pin: gpio.27
+  y:
+    steps_per_mm: 400
+    max_rate_mm_per_min: 500
+    acceleration_mm_per_sec2: 50
+    max_travel_mm: 300
+    soft_limits: false
+    motor0:
+      hard_limits: false
+      standard_stepper:
+        step_pin: gpio.25
+        direction_pin: gpio.33
+
+  # Sag kule: Z = yatay (X'in esi), A = dikey (Y'nin esi)
+  z:
+    steps_per_mm: 400
+    max_rate_mm_per_min: 500
+    acceleration_mm_per_sec2: 50
+    max_travel_mm: 500
+    soft_limits: false
+    motor0:
+      hard_limits: false
+      standard_stepper:
+        step_pin: gpio.17
+        direction_pin: gpio.16
+  a:
+    steps_per_mm: 400
+    max_rate_mm_per_min: 500
+    acceleration_mm_per_sec2: 50
+    max_travel_mm: 300
+    soft_limits: false
+    motor0:
+      hard_limits: false
+      standard_stepper:
+        step_pin: gpio.19
+        direction_pin: gpio.18
+
+start:
+  must_home: false
+
+# Sicak tel: lazer yerine PWM "spindle". M3 S0..S1000 = %0..%100 guc.
+PWM:
+  output_pin: gpio.23       # MOSFET surucu girisi
+  pwm_hz: 1000
+  speed_map: 0=0% 1000=100%
+  s0_with_disable: true     # M5 cikisi sifirlar
+  disable_with_s0: true     # S0 teli kapatir
+  off_on_alarm: true        # alarmda tel kapanir
+  spinup_ms: 8000           # telin isinmasini bekle
+  spindown_ms: 0

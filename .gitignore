@@ -1,0 +1,13 @@
+# arac ve indirilen dosyalar
+venv/
+indirilen/
+kaynak/
+# gecici dosyalar
+webui3/ui.html
+webui3/ana.html
+webui3/release.json
+webui3/servis.bin
+wire-ui/servis.bin
+__pycache__/
+# karttan alinan yedek (eski Wi-Fi bilgisi vb. icerebilir)
+yedek-onceki-flash.bin
